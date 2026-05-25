@@ -1,4 +1,10 @@
+<<<<<<< HEAD
+
 # Luméa Aesthetic Clinic
+
+## Demo Video
+
+https://youtu.be/PpIzI6NeLQU
 
 A complete Flask graduation-project website and appointment management system for a luxury aesthetic clinic. The app includes patient registration, protected appointment booking, secretary/admin workflow tools, doctor login, doctor approval/rejection, search, device management, and a small rule-based clinic chatbot.
 
@@ -120,3 +126,9 @@ beauty_clinic_management_system/
     ├── admin/
     └── doctor/
 ```
+
+=======
+
+# beauty-clinic-management-system
+
+> > > > > > > 29ff7dea42deb8cae27af93f69bcc370011f0d76
