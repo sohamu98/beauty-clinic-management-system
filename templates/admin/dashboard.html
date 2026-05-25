@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Luméa{% endblock %}
+{% block content %}
+<main class="admin-layout">
+    <div class="container">
+        <div class="admin-heading">
+            <div><span class="eyebrow">Secretary workspace</span><h1>Admin Dashboard</h1></div>
+            <div class="admin-actions">
+                <a class="btn btn-outline-rose" href="{{ url_for('admin.appointments_admin') }}">Appointments</a>
+                <a class="btn btn-outline-rose" href="{{ url_for('admin.doctors_admin') }}">Doctors</a>
+                <a class="btn btn-rose" href="{{ url_for('admin.devices_admin') }}">Devices</a>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for icon, label, value in [
+                ('bi-calendar2-check', 'Total appointments', stats.total),
+                ('bi-hourglass-split', 'Pending appointments', stats.pending),
+                ('bi-check-circle', 'Confirmed appointments', stats.confirmed),
+                ('bi-x-circle', 'Cancelled appointments', stats.cancelled),
+                ('bi-person-vcard', 'Number of doctors', stats.doctors)
+            ] %}
+            <div class="col-md-6 col-lg">
+                <div class="stat-card h-100"><i class="bi {{ icon }}"></i><span>{{ label }}</span><strong>{{ value }}</strong></div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="section-title-row"><h3>Recent appointment workflow</h3></div>
+        <div class="table-shell">
+            <table class="table align-middle">
+                <thead><tr><th>Patient</th><th>Doctor</th><th>Service</th><th>Doctor response</th><th>Final</th><th></th></tr></thead>
+                <tbody>
+                {% for item in recent %}
+                    <tr>
+                        <td>{{ item.patient_name }}</td>
+                        <td>{{ item.doctor.name }}</td>
+                        <td>{{ item.service.name }}</td>
+                        <td>{{ item.doctor_status }}</td>
+                        <td><span class="badge status-{{ item.final_status|lower|replace(' ', '-') }}">{{ item.final_status }}</span></td>
+                        <td><a class="btn btn-sm btn-outline-rose" href="{{ url_for('admin.appointments_admin') }}">Manage</a></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center small-muted py-5">No appointments yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+{% endblock %}

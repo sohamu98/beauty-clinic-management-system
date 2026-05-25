@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment | Luméa{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="eyebrow">Patient booking</span>
+        <h1>Book an Appointment</h1>
+        <p>Your request will be saved as Pending Secretary Review. Reception can send it to the selected doctor for approval.</p>
+    </div>
+</section>
+<section class="section-pad">
+    <div class="container">
+        <form class="form-panel" method="post">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label">Full name</label>
+                    <input class="form-control" name="patient_name" value="{{ current_user.full_name }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Age</label>
+                    <input class="form-control" type="number" name="age" min="1" max="120" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Gender</label>
+                    <select class="form-select" name="gender" required>
+                        <option value="">Choose</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone number</label>
+                    <input class="form-control" name="phone" value="{{ current_user.phone or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" type="email" name="email" value="{{ current_user.email }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Service</label>
+                    <select class="form-select" name="service_id" id="serviceSelect" required data-options='{{ options|tojson }}'>
+                        <option value="">Select service</option>
+                        {% for service in services %}
+                            <option value="{{ service.id }}" data-name="{{ service.name }}">{{ service.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Doctor</label>
+                    <select class="form-select" name="doctor_id" required>
+                        <option value="">Select doctor</option>
+                        {% for doctor in doctors %}
+                            <option value="{{ doctor.id }}">{{ doctor.name }} - {{ doctor.specialty }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 d-none" id="treatmentAreaBox">
+                    <label class="form-label">Treatment areas</label>
+                    <div class="treatment-grid" id="treatmentOptions"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Appointment date</label>
+                    <input class="form-control" type="date" name="appointment_date" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Appointment time</label>
+                    <input class="form-control" type="time" name="appointment_time" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Notes / medical concerns</label>
+                    <textarea class="form-control" name="notes" rows="4" placeholder="Allergies, previous procedures, skin concerns, preferred consultation notes"></textarea>
+                </div>
+            </div>
+            <button class="btn btn-rose btn-lg mt-4" type="submit"><i class="bi bi-send-check me-2"></i>Submit Booking Request</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

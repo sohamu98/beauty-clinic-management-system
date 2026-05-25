@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set labels = {
+    'user': ('User Login', 'Access appointments and book visits.', 'auth.login'),
+    'admin': ('Admin / Secretary Login', 'Manage bookings, doctors, devices, and workflow.', 'auth.admin_login'),
+    'doctor': ('Doctor Login', 'Review appointment requests and your schedule.', 'auth.doctor_login')
+} %}
+{% block title %}{{ labels[login_type][0] }} | Luméa{% endblock %}
+{% block content %}
+<section class="auth-screen">
+    <form class="auth-card" method="post">
+        <span class="eyebrow">Secure access</span>
+        <h1>{{ labels[login_type][0] }}</h1>
+        <p class="small-muted">{{ labels[login_type][1] }}</p>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" required autofocus>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required>
+        </div>
+        <button class="btn btn-rose w-100" type="submit">Login</button>
+        {% if login_type == 'user' %}
+            <p class="text-center mt-3 mb-0">New patient? <a href="{{ url_for('auth.register') }}">Create account</a></p>
+        {% endif %}
+        {% if login_type == 'doctor' %}
+            <p class="small-muted text-center mt-3 mb-0">Doctor accounts are created only by the secretary.</p>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}

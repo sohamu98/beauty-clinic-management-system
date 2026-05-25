@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Appointments | Luméa{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="eyebrow">Patient dashboard</span>
+        <h1>My Appointments</h1>
+        <p>Track secretary review, doctor response, and your final appointment status.</p>
+    </div>
+</section>
+<section class="section-pad">
+    <div class="container">
+        <div class="section-title-row">
+            <h3>Your requests</h3>
+            <a class="btn btn-rose" href="{{ url_for('public.book') }}"><i class="bi bi-plus-lg me-2"></i>New appointment</a>
+        </div>
+        <div class="table-shell">
+            <table class="table align-middle">
+                <thead><tr><th>Service</th><th>Doctor</th><th>Date</th><th>Doctor</th><th>Final</th><th></th></tr></thead>
+                <tbody>
+                {% for appt in appointments %}
+                    <tr>
+                        <td>{{ appt.service.name }}</td>
+                        <td>{{ appt.doctor.name }}</td>
+                        <td>{{ appt.appointment_date }} at {{ appt.appointment_time }}</td>
+                        <td><span class="badge status-{{ appt.doctor_status|lower|replace(' ', '-') }}">{{ appt.doctor_status }}</span></td>
+                        <td><span class="badge status-{{ appt.final_status|lower|replace(' ', '-') }}">{{ appt.final_status }}</span></td>
+                        <td><a class="btn btn-sm btn-outline-rose" href="{{ url_for('user.appointment_detail', appointment_id=appt.id) }}">Details</a></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center small-muted py-5">No appointments yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

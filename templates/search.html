@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Search | Luméa{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="eyebrow">Search</span>
+        <h1>Search Results</h1>
+        <p>Showing matches for doctors, services, specialties, and treatment devices.</p>
+    </div>
+</section>
+<section class="section-pad">
+    <div class="container">
+        <form class="form-panel mb-4" action="{{ url_for('public.search') }}">
+            <div class="input-group">
+                <input class="form-control" name="q" value="{{ query }}" placeholder="Try dermatologist, laser, Botox, PRP">
+                <button class="btn btn-rose" type="submit"><i class="bi bi-search me-2"></i>Search</button>
+            </div>
+        </form>
+        {% if query %}
+            <h3>Doctors</h3>
+            <div class="row g-4 mb-5">
+                {% for doctor in doctors %}
+                    <div class="col-md-6 col-lg-4"><div class="doctor-card h-100"><img src="{{ url_for('static', filename=doctor.image_url) }}" alt="{{ doctor.name }}"><div class="doctor-body"><span class="specialty">{{ doctor.specialty }}</span><h4>{{ doctor.name }}</h4><p>{{ doctor.bio }}</p></div></div></div>
+                {% else %}
+                    <p class="small-muted">No doctor matches.</p>
+                {% endfor %}
+            </div>
+            <h3>Services</h3>
+            <div class="row g-4 mb-5">
+                {% for service in services %}
+                    <div class="col-md-6 col-lg-4"><div class="service-card h-100"><img src="{{ url_for('static', filename=service.image_url) }}" alt="{{ service.name }}"><div class="p-4"><span class="specialty">{{ service.category }}</span><h5>{{ service.name }}</h5><p>{{ service.description }}</p></div></div></div>
+                {% else %}
+                    <p class="small-muted">No service matches.</p>
+                {% endfor %}
+            </div>
+            <h3>Devices</h3>
+            <div class="row g-4">
+                {% for device in devices %}
+                    <div class="col-md-6 col-lg-4"><div class="feature-tile h-100"><i class="bi bi-cpu"></i><h5>{{ device.name }}</h5><p>{{ device.description }}</p><span class="specialty mt-3">{{ device.service.name }}</span></div></div>
+                {% else %}
+                    <p class="small-muted">No device matches.</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

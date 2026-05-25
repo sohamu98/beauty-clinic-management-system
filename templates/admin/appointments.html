@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Appointments | Admin{% endblock %}
+{% block content %}
+<main class="admin-layout">
+    <div class="container">
+        <div class="admin-heading">
+            <div><span class="eyebrow">Workflow dashboard</span><h1>Appointments</h1></div>
+            <a class="btn btn-outline-rose" href="{{ url_for('admin.dashboard') }}">Back to dashboard</a>
+        </div>
+        <form class="filter-bar" method="get">
+            <select class="form-select" name="doctor_id">
+                <option value="">All doctors</option>
+                {% for doctor in doctors %}<option value="{{ doctor.id }}" {% if selected_doctor == doctor.id|string %}selected{% endif %}>{{ doctor.name }}</option>{% endfor %}
+            </select>
+            <select class="form-select" name="service_id">
+                <option value="">All services</option>
+                {% for service in services %}<option value="{{ service.id }}" {% if selected_service == service.id|string %}selected{% endif %}>{{ service.name }}</option>{% endfor %}
+            </select>
+            <input class="form-control" type="date" name="date" value="{{ selected_date or '' }}">
+            <button class="btn btn-rose" type="submit">Filter</button>
+            <a class="btn btn-outline-rose" href="{{ url_for('admin.appointments_admin') }}">Reset</a>
+        </form>
+        <div class="table-shell wide-table">
+            <table class="table align-middle">
+                <thead><tr><th>Patient</th><th>Contact</th><th>Doctor</th><th>Service</th><th>Date</th><th>Areas</th><th>Doctor response</th><th>Secretary final</th><th>Actions</th></tr></thead>
+                <tbody>
+                {% for appt in appointments %}
+                    <tr>
+                        <td><strong>{{ appt.patient_name }}</strong><br><span class="small-muted">{{ appt.age }} / {{ appt.gender }}</span></td>
+                        <td>{{ appt.phone }}<br>{{ appt.email }}</td>
+                        <td>{{ appt.doctor.name }}</td>
+                        <td>{{ appt.service.name }}</td>
+                        <td>{{ appt.appointment_date }}<br>{{ appt.appointment_time }}</td>
+                        <td class="notes-cell">{{ appt.selected_body_area_or_treatment_area or "-" }}</td>
+                        <td>
+                            <span class="badge status-{{ appt.doctor_status|lower|replace(' ', '-') }}">{{ appt.doctor_status }}</span>
+                            {% if appt.doctor_rejection_reason %}<div class="small text-danger mt-1">{{ appt.doctor_rejection_reason }}</div>{% endif %}
+                        </td>
+                        <td>
+                            <form method="post" class="workflow-form">
+                                <input type="hidden" name="appointment_id" value="{{ appt.id }}">
+                                <select class="form-select form-select-sm mb-2" name="secretary_status">
+                                    {% for status in ['Pending Secretary Review', 'Sent to Doctor', 'Doctor Responded', 'Closed'] %}
+                                        <option {% if appt.secretary_status == status %}selected{% endif %}>{{ status }}</option>
+                                    {% endfor %}
+                                </select>
+                                <select class="form-select form-select-sm mb-2" name="final_status">
+                                    {% for status in ['Pending', 'Confirmed', 'Rejected', 'Need Reschedule', 'Cancelled', 'Completed'] %}
+                                        <option {% if appt.final_status == status %}selected{% endif %}>{{ status }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-sm btn-outline-rose w-100" type="submit">Update</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form method="post" action="{{ url_for('admin.send_to_doctor', appointment_id=appt.id) }}" class="mb-2">
+                                <button class="btn btn-sm btn-rose w-100" type="submit"><i class="bi bi-send me-1"></i>Send to doctor</button>
+                            </form>
+                            <form method="post" action="{{ url_for('admin.delete_appointment', appointment_id=appt.id) }}">
+                                <button class="btn btn-sm btn-outline-danger w-100" type="submit" onclick="return confirm('Delete this appointment?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="9" class="text-center small-muted py-5">No appointments match the filters.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Appointment Details | Luméa{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="eyebrow">Appointment #{{ appointment.id }}</span>
+        <h1>Appointment Details</h1>
+        <p>{{ appointment.service.name }} with {{ appointment.doctor.name }}</p>
+    </div>
+</section>
+<section class="section-pad">
+    <div class="container">
+        <div class="form-panel">
+            <div class="row g-4">
+                <div class="col-md-4"><span class="small-muted">Secretary status</span><h5>{{ appointment.secretary_status }}</h5></div>
+                <div class="col-md-4"><span class="small-muted">Doctor status</span><h5>{{ appointment.doctor_status }}</h5></div>
+                <div class="col-md-4"><span class="small-muted">Final status</span><h5>{{ appointment.final_status }}</h5></div>
+                <div class="col-md-6"><span class="small-muted">Date and time</span><p>{{ appointment.appointment_date }} at {{ appointment.appointment_time }}</p></div>
+                <div class="col-md-6"><span class="small-muted">Treatment areas</span><p>{{ appointment.selected_body_area_or_treatment_area or "Not selected" }}</p></div>
+                <div class="col-12"><span class="small-muted">Notes</span><p>{{ appointment.notes or "No notes" }}</p></div>
+                {% if appointment.doctor_rejection_reason %}
+                    <div class="col-12"><div class="alert alert-danger mb-0"><strong>Doctor rejection reason:</strong> {{ appointment.doctor_rejection_reason }}</div></div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

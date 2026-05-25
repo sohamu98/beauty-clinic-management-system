@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Luméa Aesthetic Clinic{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top glass-nav">
+    <div class="container">
+        <a class="navbar-brand brand-mark" href="{{ url_for('public.index') }}">Luméa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('public.index') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('public.doctors') }}">Doctors</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('public.book') }}">Book</a></li>
+                {% if current_user.is_authenticated and current_user.role == 'user' %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('user.appointments') }}">My Appointments</a></li>
+                {% elif current_user.is_authenticated and current_user.role == 'admin' %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.dashboard') }}">Admin</a></li>
+                {% elif current_user.is_authenticated and current_user.role == 'doctor' %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('doctor.dashboard') }}">Doctor</a></li>
+                {% endif %}
+            </ul>
+            <form class="d-flex nav-search" action="{{ url_for('public.search') }}" method="get">
+                <input class="form-control form-control-sm" name="q" placeholder="Search clinic" value="{{ request.args.get('q', '') }}">
+                <button class="btn btn-sm btn-outline-rose ms-2" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+            <div class="d-flex gap-2 ms-lg-3 mt-3 mt-lg-0">
+                {% if current_user.is_authenticated %}
+                    <a class="btn btn-sm btn-outline-rose" href="{{ url_for('auth.logout') }}">Logout</a>
+                {% else %}
+                    <a class="btn btn-sm btn-outline-rose" href="{{ url_for('auth.login') }}">User</a>
+                    <a class="btn btn-sm btn-outline-rose" href="{{ url_for('auth.doctor_login') }}">Doctor</a>
+                    <a class="btn btn-sm btn-rose" href="{{ url_for('auth.admin_login') }}">Admin</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="flash-wrap">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endwith %}
+    </div>
+</div>
+
+{% block content %}{% endblock %}
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <h3>Luméa Aesthetic Clinic</h3>
+                <p>Elegant, medically guided beauty care with a thoughtful appointment workflow for patients, reception, and doctors.</p>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <h6>Contact</h6>
+                <p class="mb-1">Damascus, Syria</p>
+                <p class="mb-1">+963 11 555 2200</p>
+                <p>hello@lumea.com</p>
+            </div>
+            <div class="col-md-4 col-lg-2">
+                <h6>Hours</h6>
+                <p>Sat - Thu<br>9:00 AM - 7:00 PM</p>
+            </div>
+            <div class="col-md-4 col-lg-2">
+                <h6>Access</h6>
+                <p><a href="{{ url_for('auth.login') }}">User Login</a><br><a href="{{ url_for('auth.doctor_login') }}">Doctor Login</a><br><a href="{{ url_for('auth.admin_login') }}">Admin Login</a></p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button class="chatbot-button" type="button" data-bs-toggle="modal" data-bs-target="#chatbotModal" aria-label="Open chatbot">
+    <i class="bi bi-chat-dots"></i>
+</button>
+<div class="modal fade" id="chatbotModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-end">
+        <div class="modal-content chatbot-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">Luméa Assistant</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-bubble bot">Hello. Ask me about doctors, services, appointment times, booking, or contact details.</div>
+                </div>
+                <form id="chatForm" class="d-flex gap-2 mt-3">
+                    <input id="chatInput" class="form-control" placeholder="Type your question">
+                    <button class="btn btn-rose" type="submit"><i class="bi bi-send"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

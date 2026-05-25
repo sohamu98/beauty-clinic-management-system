@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Doctors | Luméa{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="eyebrow">Medical team</span>
+        <h1>Our Doctors</h1>
+        <p>Meet the specialists behind Luméa's dermatology, laser, cosmetic dentistry, injectables, hair, beauty nutrition, and surgical consultation services.</p>
+    </div>
+</section>
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-4">
+            {% for doctor in doctors %}
+            <div class="col-md-6 col-lg-4">
+                <article class="doctor-card h-100">
+                    <img src="{{ url_for('static', filename=doctor.image_url) }}" alt="{{ doctor.name }}">
+                    <div class="doctor-body">
+                        <span class="specialty">{{ doctor.specialty }}</span>
+                        <h4>{{ doctor.name }}</h4>
+                        <p>{{ doctor.bio }}</p>
+                        <div class="schedule my-3">
+                            <span><i class="bi bi-calendar-week me-2"></i>{{ doctor.available_days }}</span>
+                            <span><i class="bi bi-clock me-2"></i>{{ doctor.available_times }}</span>
+                        </div>
+                        <a class="btn btn-rose w-100" href="{{ url_for('public.book') }}">Book Appointment</a>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

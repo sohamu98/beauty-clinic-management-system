@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Appointment Confirmation | Luméa{% endblock %}
+{% block content %}
+<section class="auth-screen">
+    <div class="confirmation-card">
+        <i class="bi bi-check-circle"></i>
+        <h1>Request Received</h1>
+        <p class="small-muted">Your appointment is now pending secretary review.</p>
+        <div class="detail-grid">
+            <div><span>Patient</span><strong class="d-block">{{ appointment.patient_name }}</strong></div>
+            <div><span>Service</span><strong class="d-block">{{ appointment.service.name }}</strong></div>
+            <div><span>Doctor</span><strong class="d-block">{{ appointment.doctor.name }}</strong></div>
+            <div><span>Date</span><strong class="d-block">{{ appointment.appointment_date }}</strong></div>
+            <div><span>Time</span><strong class="d-block">{{ appointment.appointment_time }}</strong></div>
+            <div><span>Status</span><strong class="d-block">{{ appointment.final_status }}</strong></div>
+        </div>
+        <a class="btn btn-rose mt-4" href="{{ url_for('user.appointments') }}">View My Appointments</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Doctor Management | Admin{% endblock %}
+{% block content %}
+<main class="admin-layout">
+    <div class="container">
+        <div class="admin-heading">
+            <div><span class="eyebrow">Doctor account management</span><h1>Doctors</h1></div>
+            <a class="btn btn-rose" href="{{ url_for('admin.add_doctor') }}"><i class="bi bi-plus-lg me-2"></i>Add doctor</a>
+        </div>
+        <div class="row g-4">
+            {% for doctor in doctors %}
+            <div class="col-md-6 col-lg-4">
+                <div class="doctor-card h-100">
+                    <img src="{{ url_for('static', filename=doctor.image_url) }}" alt="{{ doctor.name }}">
+                    <div class="doctor-body">
+                        <span class="specialty">{{ doctor.specialty }}</span>
+                        <h4>{{ doctor.name }}</h4>
+                        <p>{{ doctor.bio }}</p>
+                        <div class="schedule my-3">
+                            <span>{{ doctor.email }}</span>
+                            <span>{{ doctor.available_days }} | {{ doctor.available_times }}</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-outline-rose flex-fill" href="{{ url_for('admin.edit_doctor', doctor_id=doctor.id) }}">Edit</a>
+                            <form method="post" action="{{ url_for('admin.delete_doctor', doctor_id=doctor.id) }}" class="flex-fill">
+                                <button class="btn btn-outline-danger w-100" onclick="return confirm('Delete this doctor account?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+{% endblock %}

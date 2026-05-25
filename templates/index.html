@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Luméa Aesthetic Clinic | Home{% endblock %}
+{% block content %}
+<header class="hero-section">
+    <div class="hero-bg" style="background-image:url('{{ url_for('static', filename='images/clinic-hero.jpg') }}')"></div>
+    <div class="container hero-content min-vh-100 d-flex align-items-center">
+        <div class="col-lg-8">
+            <span class="eyebrow">Luxury medical beauty clinic</span>
+            <h1>Luméa Aesthetic Clinic</h1>
+            <p class="lead">A modern aesthetic clinic for skin health, refined injectables, laser treatments, smile beauty, hair care, and guided surgical consultation.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="{{ url_for('public.book') }}" class="btn btn-rose btn-lg"><i class="bi bi-calendar2-heart me-2"></i>Book Appointment</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-light btn-lg">Login as User</a>
+                <a href="{{ url_for('auth.admin_login') }}" class="btn btn-outline-light btn-lg">Login as Admin</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Signature services</span>
+            <h2>Beauty care with clinical precision</h2>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-3">
+                <article class="service-card h-100">
+                    <img src="{{ url_for('static', filename=service.image_url) }}" alt="{{ service.name }}">
+                    <div class="p-4">
+                        <span class="specialty">{{ service.category }}</span>
+                        <h5>{{ service.name }}</h5>
+                        <p>{{ service.description }}</p>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-pad soft-band">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img class="about-image" src="{{ url_for('static', filename='images/about-clinic.jpg') }}" alt="Luméa clinic reception">
+            </div>
+            <div class="col-lg-6">
+                <span class="eyebrow">About Luméa</span>
+                <h2 class="display-5">A calm, elegant clinic for confident aesthetic decisions.</h2>
+                <p class="small-muted">Luméa combines medical safety, individualized treatment planning, and a refined patient experience. Reception reviews every request, doctors approve suitable bookings, and patients can follow their final status online.</p>
+                <div class="row g-3 mt-3">
+                    <div class="col-6"><div class="mini-stat"><strong>10</strong><span>Specialists</span></div></div>
+                    <div class="col-6"><div class="mini-stat"><strong>8</strong><span>Core services</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Why choose us</span>
+            <h2>Designed for trust from booking to follow-up</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="feature-tile h-100"><i class="bi bi-shield-check"></i><h5>Doctor-led approvals</h5><p>Requests are reviewed by reception and confirmed after doctor feedback.</p></div></div>
+            <div class="col-md-4"><div class="feature-tile h-100"><i class="bi bi-stars"></i><h5>Elegant patient care</h5><p>Premium spaces, clear treatment plans, and comfortable service journeys.</p></div></div>
+            <div class="col-md-4"><div class="feature-tile h-100"><i class="bi bi-phone"></i><h5>Simple dashboards</h5><p>Patients, doctors, and secretary staff each get focused tools for their role.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad soft-band">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Testimonials</span>
+            <h2>Patient voices</h2>
+        </div>
+        <div class="row g-4">
+            {% for text, name in [
+                ("The clinic feels luxurious but still medical and honest. My skin plan was explained clearly.", "R. Khaled"),
+                ("I loved being able to see my appointment status after the doctor reviewed it.", "M. Hassan"),
+                ("The reception team and doctor made the process calm from the first booking.", "L. Farah")
+            ] %}
+            <div class="col-md-4"><div class="testimonial h-100"><div class="stars">★★★★★</div><p>“{{ text }}”</p><strong class="d-block mt-3">{{ name }}</strong></div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

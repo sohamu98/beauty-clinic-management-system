@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Doctor Requests | Luméa{% endblock %}
+{% block content %}
+<main class="admin-layout">
+    <div class="container">
+        <div class="admin-heading">
+            <div><span class="eyebrow">Clinical review</span><h1>Appointment Requests</h1></div>
+            <a class="btn btn-outline-rose" href="{{ url_for('doctor.dashboard') }}">Dashboard</a>
+        </div>
+        <div class="row g-4">
+            {% for appt in appointments %}
+            <div class="col-lg-6">
+                <div class="approval-card h-100">
+                    <div class="d-flex justify-content-between gap-3">
+                        <div><span class="specialty">{{ appt.service.name }}</span><h4>{{ appt.patient_name }}</h4></div>
+                        <span class="badge status-{{ appt.doctor_status|lower|replace(' ', '-') }}">{{ appt.doctor_status }}</span>
+                    </div>
+                    <p class="small-muted">{{ appt.age }} / {{ appt.gender }} | {{ appt.appointment_date }} at {{ appt.appointment_time }}</p>
+                    <p><strong>Treatment areas:</strong> {{ appt.selected_body_area_or_treatment_area or "-" }}</p>
+                    <p><strong>Notes:</strong> {{ appt.notes or "No notes" }}</p>
+                    {% if appt.doctor_status == 'Pending Doctor Review' %}
+                    <form method="post">
+                        <input type="hidden" name="appointment_id" value="{{ appt.id }}">
+                        <textarea class="form-control mb-3" name="doctor_rejection_reason" rows="2" placeholder="Required only if rejecting"></textarea>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-rose flex-fill" name="action" value="approve" type="submit">Approve</button>
+                            <button class="btn btn-outline-danger flex-fill" name="action" value="reject" type="submit">Reject</button>
+                        </div>
+                    </form>
+                    {% elif appt.doctor_rejection_reason %}
+                        <div class="alert alert-danger mb-0">{{ appt.doctor_rejection_reason }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+                <div class="col-12"><div class="form-panel text-center small-muted">No appointment requests yet.</div></div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Register | Luméa{% endblock %}
+{% block content %}
+<section class="auth-screen">
+    <form class="auth-card" method="post">
+        <span class="eyebrow">Patient account</span>
+        <h1>Create Account</h1>
+        <p class="small-muted">Registered patients can book appointments and follow their approval status.</p>
+        <div class="mb-3">
+            <label class="form-label">Full name</label>
+            <input class="form-control" name="full_name" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input class="form-control" name="phone">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" required>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" minlength="6" required>
+        </div>
+        <button class="btn btn-rose w-100" type="submit">Register</button>
+        <p class="text-center mt-3 mb-0">Already registered? <a href="{{ url_for('auth.login') }}">Login</a></p>
+    </form>
+</section>
+{% endblock %}

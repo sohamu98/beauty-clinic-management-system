@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Doctor Form | Admin{% endblock %}
+{% block content %}
+<main class="admin-layout">
+    <div class="container">
+        <div class="admin-heading">
+            <div><span class="eyebrow">Doctor profile</span><h1>{{ 'Edit Doctor' if doctor else 'Add Doctor' }}</h1></div>
+            <a class="btn btn-outline-rose" href="{{ url_for('admin.doctors_admin') }}">Back</a>
+        </div>
+        <form class="form-panel" method="post">
+            <div class="row g-4">
+                <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" value="{{ doctor.name if doctor else '' }}" required></div>
+                <div class="col-md-6"><label class="form-label">Specialty</label><input class="form-control" name="specialty" value="{{ doctor.specialty if doctor else '' }}" required></div>
+                <div class="col-md-6"><label class="form-label">Email login</label><input class="form-control" type="email" name="email" value="{{ doctor.email if doctor else '' }}" required></div>
+                <div class="col-md-6"><label class="form-label">Password {{ '(leave blank to keep current)' if doctor else '' }}</label><input class="form-control" type="password" name="password" {% if not doctor %}placeholder="Default if blank: doctor123"{% endif %}></div>
+                <div class="col-md-6"><label class="form-label">Image path</label><input class="form-control" name="image_url" value="{{ doctor.image_url if doctor else 'images/doctors/doctor1.jpg' }}" required></div>
+                <div class="col-md-3"><label class="form-label">Available days</label><input class="form-control" name="available_days" value="{{ doctor.available_days if doctor else '' }}" required></div>
+                <div class="col-md-3"><label class="form-label">Available times</label><input class="form-control" name="available_times" value="{{ doctor.available_times if doctor else '' }}" required></div>
+                <div class="col-12"><label class="form-label">Bio</label><textarea class="form-control" name="bio" rows="4" required>{{ doctor.bio if doctor else '' }}</textarea></div>
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" name="can_login" id="canLogin" {% if not doctor or doctor.can_login %}checked{% endif %}>
+                        <label class="form-check-label" for="canLogin">Doctor can login</label>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-rose btn-lg mt-4" type="submit">Save Doctor</button>
+        </form>
+    </div>
+</main>
+{% endblock %}
